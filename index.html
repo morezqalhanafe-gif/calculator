@@ -97,6 +97,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .calc-display,.calc-keys,.calc-sci,.calc-key{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .calc-out,.calc-expr{max-width:100%}
 .calc-tab{white-space:nowrap}
+body{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body{touch-action:manipulation;overscroll-behavior:none}
 *{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,input{font-family:inherit}
@@ -119,8 +120,8 @@ button,input{font-family:inherit}
       <button type="button" class="calc-tab" data-calctab="money">فلوس ونسب</button>
     </div>
     <div class="calc-display">
-      <div class="calc-expr" id="calcExpr">اكتب عملية</div>
-      <div class="calc-out" id="calcOut" style="font-size: 38px;">0</div>
+      <div class="calc-expr" id="calcExpr">81+%3</div>
+      <div class="calc-out" id="calcOut" style="font-size: 38px;">غلط في العملية</div>
     </div>
     <div class="calc-sci" id="calcSci" style="display:none">
       <button type="button" class="calc-key" data-k="sqrt(">√</button>
@@ -175,7 +176,7 @@ button,input{font-family:inherit}
     <div class="actions" style="flex-wrap:wrap">
       <button type="button" class="ghost" id="calcCopy">نسخ النتيجة</button>
     </div>
-    <div class="calc-hist" id="calcHist"></div>
+    <div class="calc-hist" id="calcHist"><div class="muted" style="font-weight:900;margin-bottom:2px">آخر عمليات</div><button type="button" class="hrow" data-calchist="0"><span>9×9</span><b>= 81</b></button></div>
   </div>
 
 <div id="calcMsg"></div>
@@ -195,7 +196,7 @@ button,input{font-family:inherit}
   }
   function say(t,ok){ var e=$('calcMsg'); e.textContent=t||''; e.style.color=ok?'#22c55e':'#ef4444'; }
 /* ---------- الآلة الحاسبة ---------- */
-  var calcState={expr:'',val:0,fromAmt:false,hist:[]};
+  var calcState={expr:'',val:0,fromAmt:false,hist:[],done:false};
   try{ calcState.hist=JSON.parse(localStorage.getItem(LSK+'calcHist')||'[]')||[]; }catch(e){ calcState.hist=[]; }
   function calcFmt(n){
     if(!isFinite(n)) return 'غلط';
@@ -304,14 +305,24 @@ button,input{font-family:inherit}
     if(!calcState.expr) return;
     var v;
     try{ v=calcEval(calcState.expr); }catch(e){ $('calcOut').textContent='غلط في العملية'; return; }
-    calcState.hist.unshift({expr:calcState.expr,out:calcFmt(v),val:v});
-    calcState.hist=calcState.hist.slice(0,20);
-    try{ localStorage.setItem(LSK+'calcHist',JSON.stringify(calcState.hist)); }catch(e){}
-    calcState.expr=String(Math.round(v*1e10)/1e10);
+    if(!calcState.done){
+      calcState.hist.unshift({expr:calcState.expr,out:calcFmt(v),val:v});
+      calcState.hist=calcState.hist.slice(0,20);
+      try{ localStorage.setItem(LSK+'calcHist',JSON.stringify(calcState.hist)); }catch(e){}
+    }
+    calcState.done=true; calcState.doneVal=Math.round(v*1e10)/1e10;
     calcHistRender(); calcShow();
   }
   function calcKey(k){
-    if(k==='C') calcState.expr='';
+    if(calcState.done && k!=='='){
+      if(/^[0-9.]$/.test(k)||k==='000'||k==='('||/^(sqrt|sin|cos|tan|log|ln|abs)\($/.test(k)||k==='π'||k==='e'){
+        calcState.expr='';            /* رقم جديد = مسألة جديدة خالص */
+      }else if('+-×÷−^%!'.indexOf(k)>=0 || k==='^2' || k==='^3' || k==='^(-1)'){
+        calcState.expr=String(calcState.doneVal); /* عملية = كمّل على النتيجة */
+      }
+      calcState.done=false;
+    }
+    if(k==='C'){ calcState.expr=''; calcState.done=false; }
     else if(k==='⌫'){
       calcState.expr=calcState.expr.replace(/(sqrt|sin|cos|tan|log|ln|abs)\($/,'').replace(/.$/,'');
       if(/(sqrt|sin|cos|tan|log|ln|abs)$/.test(calcState.expr)) calcState.expr=calcState.expr.replace(/(sqrt|sin|cos|tan|log|ln|abs)$/,'');
@@ -385,7 +396,7 @@ button,input{font-family:inherit}
     var hr=e.target.closest?e.target.closest('[data-calchist]'):null;
     if(hr){
       var h=calcState.hist[+hr.getAttribute('data-calchist')];
-      if(h){ calcState.expr=String(h.val); calcShow(); }
+      if(h){ calcState.expr=h.expr; calcState.done=true; calcState.doneVal=h.val; calcShow(); say('دي المسألة: '+h.expr+' = '+h.out,true); }
     }
   });
   ['calcMoneyAmt','calcMoneyPct','calcMoneyPeople'].forEach(function(id){
@@ -411,6 +422,12 @@ button,input{font-family:inherit}
 
 
 <script>
+var calcLastTouch=0;
+document.addEventListener('touchend',function(e){
+  var now=Date.now();
+  if(now-calcLastTouch<350) e.preventDefault();
+  calcLastTouch=now;
+},{passive:false});
 document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
 document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
 </script>
