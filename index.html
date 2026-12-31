@@ -1,4 +1,4 @@
-<html lang="ar" dir="rtl"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
+<html lang="ar" dir="rtl"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -69,15 +69,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"S
 .calc-hist{max-height:220px}
 </style>
 <style>
-html,body,*{touch-action:manipulation !important;-webkit-tap-highlight-color:transparent}
-button,.calc-keys *, .calc-tab,.ghost{touch-action:none !important}
+html,body,button,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,select,textarea{font-size:16px}
+html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
 </style>
 <script>
 document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
-document.addEventListener('gesturechange',function(e){e.preventDefault();},{passive:false});
-document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
 document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
 </script>
 </head>
