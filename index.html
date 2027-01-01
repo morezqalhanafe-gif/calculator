@@ -95,9 +95,7 @@ html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important;t
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 .sheet{width:100%;max-width:460px;overflow:hidden}
 .calc-key{min-width:0;overflow:hidden;touch-action:none}
-.calc-tabs,.calc-display{touch-action:manipulation}
 .calc-tabs,.calc-keys,.calc-display{max-width:100%}
-img,button{max-width:100%}
 .calc-display,.calc-keys,.calc-sci,.calc-key{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .calc-out,.calc-expr{max-width:100%}
 .calc-tab{min-width:0}
@@ -116,15 +114,15 @@ button,input{font-family:inherit}
 </head>
 <body>
 <div class="sheet calc-sheet" id="calcModal">
-    <div class="head"><h2>🧮 آلة حاسبة <small style="font-size:12px;color:var(--muted)">v5</small></h2></div>
+    <div class="head"><h2>🧮 آلة حاسبة <small style="font-size:13px;color:#2563eb">v5</small></h2></div>
     <div class="calc-tabs">
       <button type="button" class="calc-tab on" data-calctab="calc">حاسبة</button>
       <button type="button" class="calc-tab" data-calctab="sci">علمية</button>
       <button type="button" class="calc-tab" data-calctab="money">فلوس ونسب</button>
     </div>
     <div class="calc-display">
-      <div class="calc-expr" id="calcExpr">5×5</div>
-      <div class="calc-out" id="calcOut" style="font-size: 38px;">25</div>
+      <div class="calc-expr" id="calcExpr">اكتب عملية</div>
+      <div class="calc-out" id="calcOut" style="font-size: 38px;">0</div>
     </div>
     <div class="calc-sci" id="calcSci" style="display:none">
       <button type="button" class="calc-key" data-k="sqrt(">√</button>
@@ -179,7 +177,7 @@ button,input{font-family:inherit}
     <div class="actions" style="flex-wrap:wrap">
       <button type="button" class="ghost" id="calcCopy">نسخ النتيجة</button>
     </div>
-    <div class="calc-hist" id="calcHist"><div class="muted" style="font-weight:900;margin-bottom:2px">سجل المسائل</div><div style="font-weight:900;font-size:13px;margin:10px 0 2px">📅 النهاردة · الجمعة، ١ يناير، ٢٠٢٧</div><button type="button" class="hrow" data-calchist="0"><span>5×5</span><span style="white-space:nowrap"><b>= 25</b> <small>٤:٤٣&nbsp;م</small></span></button><button type="button" class="hrow" data-calchist="1"><span>9×9−5+3</span><span style="white-space:nowrap"><b>= 79</b> <small>٤:٤٣&nbsp;م</small></span></button></div>
+    <div class="calc-hist" id="calcHist"></div>
   </div>
 
 <div id="calcMsg"></div>
@@ -433,6 +431,7 @@ var calcLastTouch=0;
 document.addEventListener('touchend',function(e){
   var now=Date.now(); if(now-calcLastTouch<350) e.preventDefault(); calcLastTouch=now;
 },{passive:false});
+document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
 document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
 document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
 </script>
