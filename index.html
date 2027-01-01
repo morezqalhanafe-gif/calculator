@@ -107,9 +107,9 @@ body{touch-action:manipulation;overscroll-behavior:none}
 *{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,input{font-family:inherit}
 .field input{font-size:16px !important} /* أقل من 16 الآيفون بيعمل زوم لوحده */
-.calc-display{height:80px;min-height:80px;max-height:80px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.calc-display{height:104px;min-height:104px;max-height:104px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .calc-expr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:24px;max-height:24px}
-.calc-out{white-space:nowrap;overflow:hidden;word-break:normal;line-height:1.1}
+.calc-out{white-space:nowrap;overflow:hidden;word-break:normal;line-height:1.25;padding-bottom:2px}
 .calc-key{height:52px;padding:0}
 .calc-key[data-k="000"]{font-size:18px}
 .calc-sci .calc-key{height:42px;padding:0}
@@ -119,7 +119,7 @@ button,input{font-family:inherit}
 </head>
 <body>
 <div class="sheet calc-sheet" id="calcModal">
-    <div class="head"><h2>🧮 آلة حاسبة <small style="font-size:13px;color:#2563eb">v8</small></h2></div>
+    <div class="head"><h2>🧮 آلة حاسبة <small style="font-size:13px;color:#2563eb">v1</small></h2></div>
     <div class="calc-tabs">
       <button type="button" class="calc-tab on" data-calctab="calc">حاسبة</button>
       <button type="button" class="calc-tab" data-calctab="sci">علمية</button>
