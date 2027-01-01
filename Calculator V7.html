@@ -1,0 +1,442 @@
+<html lang="ar" dir="rtl"><head><style>* { -webkit-text-size-adjust: 154.66666666666666% !important; }</style><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>آلة حاسبة</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الحاسبة">
+<style>
+:root{color-scheme:light dark;--bg:#0b1020;--ink:#f2f5ff;--muted:#9aa7c7;--line:#2a3352;--soft:#1b2340;--card:#121a33;--disp1:#111827;--disp2:#1e3a8a;--dispink:#fff;--opbg:#1e3a5f;--opink:#93c5fd;--fnbg:#3f1d24;--fnink:#fca5a5;--scibg:#2a2350;--sciink:#c4b5fd}
+@media (prefers-color-scheme:light){:root{--bg:#f5f6fa;--ink:#111318;--muted:#6b7280;--line:#e2e5ee;--soft:#eef1f8;--card:#fff;--disp1:#e8eefc;--disp2:#dbeafe;--dispink:#111827;--opbg:#dbeafe;--opink:#1d4ed8;--fnbg:#fee2e2;--fnink:#dc2626;--scibg:#ede9fe;--sciink:#6d28d9}}
+*{box-sizing:border-box;transition:background-color .25s,color .25s,border-color .25s}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px}
+.sheet{max-width:460px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.head{display:flex;align-items:center;justify-content:space-between}
+.head h2{margin:0;font-size:20px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1}
+.ghost{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;padding:13px 8px;font-weight:900;font-size:15px;cursor:pointer}
+.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin-bottom:4px}
+.field input{width:100%;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px;font-size:16px}
+.muted{color:var(--muted);font-size:12.5px}
+#calcMsg{text-align:center;font-weight:800;min-height:20px;margin-top:10px}
+.calc-sheet{max-width:460px}
+.calc-tabs{display:flex;gap:6px;margin:8px 0}
+.calc-tab{flex:1;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 4px;font-weight:900;font-size:13.5px;cursor:pointer}
+.calc-tab.on{background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+.calc-display{background:linear-gradient(135deg,var(--disp1),var(--disp2));color:var(--dispink);border-radius:18px;padding:14px 16px;text-align:left;direction:ltr;min-height:92px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.calc-expr{font-size:17px;opacity:.75;min-height:24px;word-break:break-all;text-align:right}
+.calc-out{font-size:40px;font-weight:900;line-height:1.15;word-break:break-all;text-align:right}
+.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;direction:ltr}
+.calc-key{border:0;border-radius:16px;padding:15px 0;font-size:21px;font-weight:800;background:var(--soft);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.calc-key:active{transform:scale(.96)}
+.calc-key.op{background:var(--opbg);color:var(--opink)}
+.calc-key.fn{background:var(--fnbg);color:var(--fnink)}
+.calc-key.eq{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;grid-column:span 2}
+.calc-sci{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px;direction:ltr}
+.calc-sci .calc-key{padding:10px 0;font-size:14.5px;border-radius:12px;background:var(--scibg);color:var(--sciink)}
+.calc-money{margin-top:12px}
+.calc-money .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.calc-outs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.calc-outcard{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;padding:10px;text-align:right;cursor:pointer}
+.calc-outcard .k{font-size:12px;color:var(--muted);font-weight:800}
+.calc-outcard .v{font-size:19px;font-weight:900;margin-top:2px}
+.calc-hist{margin-top:12px;max-height:150px;overflow-y:auto}
+.calc-hist .hrow{display:flex;justify-content:space-between;gap:8px;width:100%;background:transparent;border:0;border-bottom:1px dashed var(--line);color:var(--muted);padding:7px 2px;font-size:13.5px;cursor:pointer;direction:ltr}
+.calc-hist .hrow b{color:var(--ink)}
+.calc-hist{max-height:220px}
+
+/* ===== إصلاح تكبير الشاشة ===== */
+html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important;touch-action:manipulation}
+*{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.sheet{width:100%;max-width:460px;overflow:hidden}
+.calc-key{min-width:0;overflow:hidden;touch-action:none}
+.calc-tabs,.calc-keys,.calc-display{max-width:100%}
+.calc-display,.calc-keys,.calc-sci,.calc-key{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.calc-out,.calc-expr{max-width:100%}
+.calc-tab{min-width:0}
+body{touch-action:manipulation;overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input{font-family:inherit}
+.field input{font-size:16px !important} /* أقل من 16 الآيفون بيعمل زوم لوحده */
+.calc-display{height:92px;min-height:92px;max-height:92px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.calc-expr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:24px;max-height:24px}
+.calc-out{white-space:nowrap;overflow:hidden;word-break:normal;line-height:1.1}
+.calc-key{height:58px;padding:0}
+.calc-sci .calc-key{height:42px;padding:0}
+.calc-hist{max-height:260px}
+
+</style>
+</head>
+<body>
+<div class="sheet calc-sheet" id="calcModal">
+    <div class="head"><h2>🧮 آلة حاسبة <small style="font-size:13px;color:#2563eb">v7</small></h2></div>
+    <div class="calc-tabs">
+      <button type="button" class="calc-tab on" data-calctab="calc">حاسبة</button>
+      <button type="button" class="calc-tab" data-calctab="sci">علمية</button>
+      <button type="button" class="calc-tab" data-calctab="money">فلوس ونسب</button>
+    </div>
+    <div class="calc-display">
+      <div class="calc-expr" id="calcExpr">اكتب عملية</div>
+      <div class="calc-out" id="calcOut" style="font-size: 38px;">0</div>
+    </div>
+    <div class="calc-sci" id="calcSci" style="display:none">
+      <button type="button" class="calc-key" data-k="sqrt(">√</button>
+      <button type="button" class="calc-key" data-k="^2">x²</button>
+      <button type="button" class="calc-key" data-k="^3">x³</button>
+      <button type="button" class="calc-key" data-k="^(-1)">1/x</button>
+      <button type="button" class="calc-key" data-k="^">xʸ</button>
+      <button type="button" class="calc-key" data-k="!">n!</button>
+      <button type="button" class="calc-key" data-k="π">π</button>
+      <button type="button" class="calc-key" data-k="e">e</button>
+      <button type="button" class="calc-key" data-k="sin(">sin</button>
+      <button type="button" class="calc-key" data-k="cos(">cos</button>
+      <button type="button" class="calc-key" data-k="tan(">tan</button>
+      <button type="button" class="calc-key" data-k="log(">log</button>
+      <button type="button" class="calc-key" data-k="ln(">ln</button>
+      <button type="button" class="calc-key" data-k="abs(">│x│</button>
+    </div>
+    <div class="calc-keys" id="calcKeys">
+      <button type="button" class="calc-key fn" data-k="C">C</button>
+      <button type="button" class="calc-key op" data-k="(">(</button>
+      <button type="button" class="calc-key op" data-k=")">)</button>
+      <button type="button" class="calc-key fn" data-k="⌫">⌫</button>
+      <button type="button" class="calc-key" data-k="7">7</button>
+      <button type="button" class="calc-key" data-k="8">8</button>
+      <button type="button" class="calc-key" data-k="9">9</button>
+      <button type="button" class="calc-key op" data-k="÷">÷</button>
+      <button type="button" class="calc-key" data-k="4">4</button>
+      <button type="button" class="calc-key" data-k="5">5</button>
+      <button type="button" class="calc-key" data-k="6">6</button>
+      <button type="button" class="calc-key op" data-k="×">×</button>
+      <button type="button" class="calc-key" data-k="1">1</button>
+      <button type="button" class="calc-key" data-k="2">2</button>
+      <button type="button" class="calc-key" data-k="3">3</button>
+      <button type="button" class="calc-key op" data-k="−">−</button>
+      <button type="button" class="calc-key" data-k="±">±</button>
+      <button type="button" class="calc-key" data-k="0">0</button>
+      <button type="button" class="calc-key" data-k=".">.</button>
+      <button type="button" class="calc-key op" data-k="+">+</button>
+      <button type="button" class="calc-key op" data-k="%">%</button>
+      <button type="button" class="calc-key" data-k="000">000</button>
+      <button type="button" class="calc-key eq" data-k="=">=</button>
+    </div>
+    <div class="calc-money" id="calcMoney" style="display:none">
+      <div class="grid">
+        <div class="field"><label for="calcMoneyAmt">المبلغ</label><input id="calcMoneyAmt" inputmode="decimal" placeholder="0"></div>
+        <div class="field"><label for="calcMoneyPct">النسبة %</label><input id="calcMoneyPct" inputmode="decimal" placeholder="0"></div>
+        <div class="field"><label for="calcMoneyPeople">على كام واحد</label><input id="calcMoneyPeople" inputmode="numeric" placeholder="1"></div>
+      </div>
+      <div class="calc-outs" id="calcMoneyOuts"></div>
+      <div class="muted" style="margin-top:6px">دوس أي نتيجة تخليها نتيجة الحاسبة وتقدر تنسخها.</div>
+    </div>
+    <div class="actions" style="flex-wrap:wrap">
+      <button type="button" class="ghost" id="calcCopy">نسخ النتيجة</button>
+    </div>
+    <div class="calc-hist" id="calcHist"></div>
+  </div>
+
+<div id="calcMsg"></div>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var LSK='calc_';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function fmt(n){
+    var v=Math.round(n*100)/100, neg=v<0, p=Math.abs(v).toFixed(2).split('.');
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (neg?'-':'')+p[0]+'.'+p[1];
+  }
+  function normDigits(t){
+    return String(t==null?'':t).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);})
+      .replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c);});
+  }
+  function say(t,ok){ var e=$('calcMsg'); e.textContent=t||''; e.style.color=ok?'#22c55e':'#ef4444'; }
+/* ---------- الآلة الحاسبة ---------- */
+  var calcState={expr:'',val:0,fromAmt:false,hist:[],done:false,doneVal:0};
+  try{ calcState.hist=JSON.parse(localStorage.getItem(LSK+'calcHist')||'[]')||[]; }catch(e){ calcState.hist=[]; }
+  function calcFmt(n){
+    if(!isFinite(n)) return 'غلط';
+    var v=Math.round(n*1e10)/1e10;
+    var str=String(v);
+    if(str.indexOf('e')>=0) return str;
+    var parts=str.split('.');
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return parts.join('.');
+  }
+  function calcEval(src){
+    var s=String(src||'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
+      .replace(/π/g,'pi').replace(/,/g,'').replace(/\s+/g,'');
+    if(!s) throw new Error('empty');
+    var pos=0;
+    function peek(){ return s[pos]||''; }
+    function eat(ch){ if(s[pos]===ch){ pos++; return true; } return false; }
+    function parseExpr(){
+      var v=parseTerm();
+      while(peek()==='+'||peek()==='-'){ var op=s[pos++]; var r=parseTerm(); v=op==='+'?v+r:v-r; }
+      return v;
+    }
+    function parseTerm(){
+      var v=parseFactor();
+      while(true){
+        if(peek()==='*'||peek()==='/'){ var op=s[pos++]; var r=parseFactor(); v=op==='*'?v*r:v/r; }
+        else if(peek()==='('||/[a-z]/.test(peek())){ v=v*parseFactor(); }
+        else break;
+      }
+      return v;
+    }
+    function parseFactor(){
+      var v=parseUnary();
+      if(eat('^')) v=Math.pow(v,parseFactor());
+      return v;
+    }
+    function parseUnary(){
+      if(eat('-')) return -parseUnary();
+      if(eat('+')) return parseUnary();
+      return parsePostfix();
+    }
+    function parsePostfix(){
+      var v=parseAtom();
+      while(true){
+        if(eat('%')) v=v/100;
+        else if(eat('!')){
+          if(v<0||Math.floor(v)!==v||v>170) throw new Error('fact');
+          var f=1; for(var i=2;i<=v;i++) f*=i; v=f;
+        }
+        else break;
+      }
+      return v;
+    }
+    function parseAtom(){
+      if(eat('(')){ var v=parseExpr(); if(!eat(')')) throw new Error('paren'); return v; }
+      var m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(pos));
+      if(m){ pos+=m[0].length; return parseFloat(m[0]); }
+      var f=/^(sqrt|sin|cos|tan|log|ln|abs|pi|e)/.exec(s.slice(pos));
+      if(f){
+        pos+=f[0].length;
+        if(f[0]==='pi') return Math.PI;
+        if(f[0]==='e') return Math.E;
+        if(!eat('(')) throw new Error('func');
+        var a=parseExpr();
+        if(!eat(')')) throw new Error('paren');
+        if(f[0]==='sqrt') return Math.sqrt(a);
+        if(f[0]==='sin') return Math.sin(a*Math.PI/180);
+        if(f[0]==='cos') return Math.cos(a*Math.PI/180);
+        if(f[0]==='tan') return Math.tan(a*Math.PI/180);
+        if(f[0]==='log') return Math.log10(a);
+        if(f[0]==='ln') return Math.log(a);
+        return Math.abs(a);
+      }
+      throw new Error('bad');
+    }
+    var out=parseExpr();
+    if(pos<s.length) throw new Error('trailing');
+    if(!isFinite(out)) throw new Error('inf');
+    return out;
+  }
+  function calcDayLabel(ts){
+    if(!ts) return 'قبل كده';
+    var d=new Date(ts), now=new Date();
+    var diff=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);
+    var date=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    return diff===0?'النهاردة · '+date:diff===1?'امبارح · '+date:date;
+  }
+  function calcHistRender(){
+    if(!calcState.hist.length){ $('calcHist').innerHTML=''; return; }
+    var html='<div class="muted" style="font-weight:900;margin-bottom:2px">سجل المسائل</div>', last=null;
+    calcState.hist.forEach(function(h,i){
+      var label=calcDayLabel(h.ts);
+      if(label!==last){ html+='<div style="font-weight:900;font-size:13px;margin:10px 0 2px">📅 '+esc(label)+'</div>'; last=label; }
+      var time=h.ts?new Date(h.ts).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}):'';
+      html+='<button type="button" class="hrow" data-calchist="'+i+'"><span>'+esc(h.expr)+'</span><span style="white-space:nowrap"><b>= '+esc(h.out)+'</b>'+(time?' <small>'+esc(time)+'</small>':'')+'</span></button>';
+    });
+    $('calcHist').innerHTML=html;
+  }
+  function calcFit(){
+    var out=$('calcOut'), size=38;
+    out.style.fontSize=size+'px';
+    while(size>15 && out.scrollWidth>out.clientWidth){ size-=2; out.style.fontSize=size+'px'; }
+  }
+  function calcShow(){
+    $('calcExpr').textContent=calcState.expr||'اكتب عملية';
+    if(!calcState.expr){ calcState.val=0; $('calcOut').textContent='0'; calcFit(); return; }
+    try{
+      calcState.val=calcEval(calcState.expr);
+      $('calcOut').textContent=calcFmt(calcState.val);
+    }catch(e){
+      calcState.val=NaN;
+      $('calcOut').textContent='…';
+    }
+    calcFit();
+  }
+  function calcCommit(){
+    if(!calcState.expr) return;
+    var v;
+    try{ v=calcEval(calcState.expr); }catch(e){ $('calcOut').textContent='غلط في العملية'; return; }
+    if(!calcState.done){
+      calcState.hist.unshift({expr:calcState.expr,out:calcFmt(v),val:v,ts:Date.now()});
+      calcState.hist=calcState.hist.slice(0,500);
+      try{ localStorage.setItem(LSK+'calcHist',JSON.stringify(calcState.hist)); }catch(e){}
+    }
+    calcState.done=true; calcState.doneVal=Math.round(v*1e10)/1e10;
+    calcHistRender(); calcShow();
+  }
+  function calcKey(k){
+    if(calcState.done && k!=='='){
+      if(/^[0-9.]$/.test(k)||k==='000'||k==='('||/^(sqrt|sin|cos|tan|log|ln|abs)\($/.test(k)||k==='π'||k==='e') calcState.expr='';
+      else if('+-×÷−^%!'.indexOf(k)>=0||k==='^2'||k==='^3'||k==='^(-1)') calcState.expr=String(calcState.doneVal);
+      calcState.done=false;
+    }
+    if(k==='C'){ calcState.expr=''; calcState.done=false; }
+    else if(k==='⌫'){
+      calcState.expr=calcState.expr.replace(/(sqrt|sin|cos|tan|log|ln|abs)\($/,'').replace(/.$/,'');
+      if(/(sqrt|sin|cos|tan|log|ln|abs)$/.test(calcState.expr)) calcState.expr=calcState.expr.replace(/(sqrt|sin|cos|tan|log|ln|abs)$/,'');
+    }
+    else if(k==='='){ calcCommit(); return; }
+    else if(k==='±') calcState.expr=calcState.expr.charAt(0)==='-'?calcState.expr.slice(1):'-'+calcState.expr;
+    else if('+-×÷−^'.indexOf(k)>=0&&/[+\-×÷−^]$/.test(calcState.expr)) calcState.expr=calcState.expr.slice(0,-1)+k;
+    else calcState.expr+=k;
+    calcShow();
+  }
+  function calcMoneyRender(){
+    var amt=parseFloat(normDigits($('calcMoneyAmt').value).replace(/,/g,''))||0;
+    var pct=parseFloat(normDigits($('calcMoneyPct').value).replace(/,/g,''))||0;
+    var people=Math.max(1,parseInt(normDigits($('calcMoneyPeople').value),10)||1);
+    var pctVal=amt*pct/100;
+    var cards=[
+      ['قيمة النسبة '+pct+'%',pctVal],
+      ['المبلغ + النسبة',amt+pctVal],
+      ['المبلغ − النسبة (بعد الخصم)',amt-pctVal],
+      ['نصيب الواحد على '+people,amt/people],
+      ['بعد الخصم على '+people,(amt-pctVal)/people],
+      ['المبلغ × '+people,amt*people]
+    ];
+    $('calcMoneyOuts').innerHTML=cards.map(function(c){
+      return '<button type="button" class="calc-outcard" data-moneyval="'+c[1]+'"><div class="k">'+esc(c[0])+'</div><div class="v">'+fmt(c[1])+'</div></button>';
+    }).join('');
+  }
+  function calcTab(tab){
+    document.querySelectorAll('[data-calctab]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-calctab')===tab); });
+    $('calcSci').style.display=tab==='sci'?'grid':'none';
+    $('calcKeys').style.display=tab==='money'?'none':'grid';
+    $('calcMoney').style.display=tab==='money'?'':'none';
+    if(tab==='money'){
+      if(calcState.val&&isFinite(calcState.val)&&!$('calcMoneyAmt').value) $('calcMoneyAmt').value=Math.round(calcState.val*100)/100;
+      calcMoneyRender();
+    }
+  }
+
+  function calcResultOrSay(){
+    if(!isFinite(calcState.val)||!calcState.expr){ say('اعمل عملية الأول وطلع نتيجة',false); return null; }
+    return Math.round(calcState.val*100)/100;
+  }
+  var calcSuppressClickUntil=0;
+  function calcPress(e){
+    var key=e.target.closest?e.target.closest('[data-k]'):null;
+    if(!key) return;
+    e.preventDefault(); e.stopPropagation();
+    calcSuppressClickUntil=Date.now()+700;
+    calcKey(key.getAttribute('data-k'));
+  }
+  $('calcModal').addEventListener('touchstart',calcPress,{passive:false});
+  $('calcModal').addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse') calcPress(e); },{passive:false});
+  document.addEventListener('touchend',function(e){
+    if(e.target.closest && e.target.closest('[data-k]')) e.preventDefault();
+  },{passive:false});
+  $('calcModal').addEventListener('click',function(e){
+    var tab=e.target.closest?e.target.closest('[data-calctab]'):null;
+    if(tab) return calcTab(tab.getAttribute('data-calctab'));
+    var key=e.target.closest?e.target.closest('[data-k]'):null;
+    if(key){ if(Date.now()<calcSuppressClickUntil) return; return calcKey(key.getAttribute('data-k')); }
+    var mv=e.target.closest?e.target.closest('[data-moneyval]'):null;
+    if(mv){
+      var v=parseFloat(mv.getAttribute('data-moneyval'));
+      calcState.expr=String(Math.round(v*100)/100); calcShow();
+      return say('بقت النتيجة '+fmt(v),true);
+    }
+    var hr=e.target.closest?e.target.closest('[data-calchist]'):null;
+    if(hr){
+      var h=calcState.hist[+hr.getAttribute('data-calchist')];
+      if(h){ calcState.expr=h.expr; calcState.done=true; calcState.doneVal=h.val; calcShow(); say('دي المسألة: '+h.expr+' = '+h.out,true); }
+    }
+  });
+  ['calcMoneyAmt','calcMoneyPct','calcMoneyPeople'].forEach(function(id){
+    $(id).addEventListener('input',calcMoneyRender);
+  });
+  $('calcCopy').addEventListener('click',function(){
+    var v=calcResultOrSay(); if(v===null) return;
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(String(v)).then(function(){ say('اتنسخت النتيجة '+fmt(v),true); });
+    else say('النتيجة '+fmt(v),true);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var k=e.key;
+    if(/^[0-9.+\-*/()%]$/.test(k)) calcKey(k==='*'?'×':k==='/'?'÷':k==='-'?'−':k);
+    else if(k==='Enter'||k==='=') calcKey('=');
+    else if(k==='Backspace') calcKey('⌫');
+    else if(k==='Escape') calcKey('C');
+  });
+  calcHistRender(); calcShow();
+})();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+
+<script>
+var calcLastTouch=0;
+document.addEventListener('touchend',function(e){
+  var now=Date.now(); if(now-calcLastTouch<350) e.preventDefault(); calcLastTouch=now;
+},{passive:false});
+document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
